@@ -15,8 +15,9 @@ public class CorsConfig {
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/api/**")
                         .allowedOrigins(
-                                "http://localhost:30081",   // Your Kubernetes frontend
-                                "http://localhost:5173"     // Your local dev frontend
+                                "http://localhost:30081",   // Kubernetes frontend
+                                "http://localhost:5173",    // Vite dev (primary)
+                                "http://localhost:5174"     // Vite dev (fallback)
                         )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*")

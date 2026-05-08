@@ -15,7 +15,7 @@ public class Video {
     private int year;
     private String duration;
     private String thumbnailUrl;
-    private String driveFileId;
+    private String videoUrl;
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "videos_genres", joinColumns = @JoinColumn(name = "video_id"))
@@ -40,8 +40,8 @@ public class Video {
     public String getThumbnailUrl() { return thumbnailUrl; }
     public void setThumbnailUrl(String thumbnailUrl) { this.thumbnailUrl = thumbnailUrl; }
 
-    public String getDriveFileId() { return driveFileId; }
-    public void setDriveFileId(String driveFileId) { this.driveFileId = driveFileId; }
+    public String getVideoUrl() { return videoUrl; }
+    public void setVideoUrl(String videoUrl) { this.videoUrl = videoUrl; }
 
     public List<String> getGenres() { return genres; }
     public void setGenres(List<String> genres) { this.genres = genres; }

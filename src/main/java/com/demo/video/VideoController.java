@@ -7,7 +7,7 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/api/videos")
-@CrossOrigin(origins = "http://localhost:5173") // React frontend
+@CrossOrigin(origins = {"http://localhost:5173", "http://localhost:5174"}) // React frontend
 public class VideoController {
 
     @Autowired
@@ -38,7 +38,7 @@ public class VideoController {
     // --- Add video ---
     @PostMapping
     public ResponseEntity<Video> addVideo(@RequestBody Video video) {
-        if (video.getTitle() == null || video.getDriveFileId() == null) {
+        if (video.getTitle() == null || video.getVideoUrl() == null) {
             return ResponseEntity.badRequest().body(null);
         }
         Video savedVideo = videoRepository.save(video);
@@ -56,7 +56,7 @@ public class VideoController {
                     existingVideo.setYear(updatedVideo.getYear());
                     existingVideo.setDuration(updatedVideo.getDuration());
                     existingVideo.setThumbnailUrl(updatedVideo.getThumbnailUrl());
-                    existingVideo.setDriveFileId(updatedVideo.getDriveFileId());
+                    existingVideo.setVideoUrl(updatedVideo.getVideoUrl());
                     return ResponseEntity.ok(videoRepository.save(existingVideo));
                 })
                 .orElseGet(() -> ResponseEntity.notFound().build());
